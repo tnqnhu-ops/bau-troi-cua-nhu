@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bầu trời của Như · Tôn Nữ Quỳnh Như</title>
+<meta name="description" content="Workshop, đồng hành 1:1 và chương trình cho tổ chức của Tôn Nữ Quỳnh Như: nhân sự, Points of You, chiêm tinh và nhân số học như những lớp dữ liệu để hiểu mình.">
+<meta property="og:title" content="Bầu trời của Như">
+<meta property="og:description" content="Mỗi người có một ngôi sao dẫn đường. Chạm vào một ngôi sao để bắt đầu.">
+<meta property="og:image" content="https://bau-troi-cua-nhu.vercel.app/images/og.jpg">
+<meta property="og:url" content="https://bau-troi-cua-nhu.vercel.app/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2a33'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%237fd3d1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b2a33;--panel:rgba(5,24,30,.88);--aqua:#7fd3d1;--text:#e6f4f3;--soft:#c8e2e0;--muted:#9fc4c2}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Be Vietnam Pro',system-ui,sans-serif;line-height:1.55}
+a{color:var(--aqua)}a:hover{color:#b9f0ee}
+.page{display:flex;min-height:100vh}
+.sky{position:relative;flex:1 1 auto;min-height:100vh;overflow:hidden;
+background-color:var(--bg);
+background-image:radial-gradient(1px 1px at 8% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 72%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 37% 9%,#dff 50%,transparent 51%),radial-gradient(1px 1px at 52% 58%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 66% 86%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 81% 31%,#dff 50%,transparent 51%),radial-gradient(1px 1px at 93% 64%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 14% 44%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 44% 92%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 74% 6%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 5% 88%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 60% 20%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 52%,#dff 50%,transparent 51%),radial-gradient(1px 1px at 88% 12%,#fff 50%,transparent 51%)}
+.head{position:absolute;left:40px;top:32px;right:40px;pointer-events:none;z-index:2}
+.eyebrow{margin:0;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--aqua);font-weight:600}
+h1{margin:6px 0 0;max-width:560px;font-family:Lora,serif;font-weight:600;font-size:clamp(24px,3vw,38px);line-height:1.2;color:#fff}
+svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.st{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:8px;cursor:pointer;color:var(--text);font:inherit;z-index:3}
+.st:focus-visible{outline:2px solid var(--aqua);outline-offset:4px;border-radius:12px}
+.dot{display:block;border-radius:50%;background:var(--aqua);box-shadow:0 0 18px 4px rgba(127,211,209,.55);transition:all .25s}
+.st.big .dot{width:18px;height:18px}.st .dot{width:12px;height:12px}
+.st.soon .dot{background:transparent;box-shadow:0 0 0 1.5px var(--aqua)}
+.st.on .dot{background:#fff;box-shadow:0 0 0 6px rgba(127,211,209,.3),0 0 28px 8px rgba(127,211,209,.7);transform:scale(1.35)}
+.st .lb{font-size:14px;font-weight:600;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.6}}
+.st:not(.on) .dot{animation:tw 4s ease-in-out infinite}
+.music{position:absolute;left:40px;bottom:28px;z-index:4;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.mbtn{display:flex;align-items:center;gap:12px;background:none;border:0;color:#b8d8d6;font:inherit;font-size:14px;cursor:pointer;padding:0}
+.mbtn span.c{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--aqua);background:rgba(127,211,209,.12);color:var(--aqua);display:flex;align-items:center;justify-content:center}
+.player{width:240px;height:240px;border-radius:14px;overflow:hidden;border:1px solid rgba(127,211,209,.35);background:#000}
+.player iframe{width:100%;height:100%;border:0}
+aside{flex:0 0 400px;padding:40px 36px;background:var(--panel);border-left:1px solid rgba(127,211,209,.2);display:flex;flex-direction:column;gap:16px;min-height:100vh}
+aside h2{margin:0;font-family:Lora,serif;font-size:28px;font-weight:600;line-height:1.2;color:#fff}
+aside p{margin:0;color:var(--soft)}
+.portrait{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid var(--aqua)}
+.invite{padding:18px 20px;border-radius:16px;background:var(--aqua);color:var(--bg)}
+.invite .k{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+.invite .t{font-family:Lora,serif;font-size:20px;font-weight:600;margin-top:4px}
+.invite a{display:inline-block;margin-top:8px;color:var(--bg);font-weight:600}
+.kicker{margin:0;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--aqua);font-weight:600}
+.note{color:var(--muted)!important;font-size:15px}
+.back{align-self:flex-start;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(127,211,209,.5);background:none;color:var(--aqua);font:inherit;cursor:pointer}
+.links{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--aqua);color:var(--bg)!important;font-weight:600;text-decoration:none;text-align:center}
+.cta:hover{background:#a6e6e4}
+.chips{display:none;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid rgba(127,211,209,.45);background:rgba(127,211,209,.08);color:var(--text);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+footer{margin-top:auto;padding-top:20px;font-size:13px;color:#6f9896}
+@media (max-width:900px){
+ .page{flex-direction:column}
+ .sky{min-height:560px;height:78vh}
+ .head{left:20px;right:20px;top:22px}
+ h1{font-size:22px;max-width:320px}
+ .st .lb{font-size:12px}
+ .st{padding:6px}
+ .music{left:20px;bottom:16px}
+ .mbtn span.c{width:40px;height:40px}
+ .player{width:220px;height:220px}
+ aside{flex:none;min-height:0;padding:28px 20px 40px;border-left:0;border-top:1px solid rgba(127,211,209,.2)}
+ .chips{display:flex}
+}
+</style>
+</head>
+<body>
+<div class="page">
+ <main class="sky" id="sky" aria-label="Bầu trời với 10 ngôi sao">
+  <div class="head">
+   <p class="eyebrow">Bầu trời của Như</p>
+   <h1>Mỗi người có một ngôi sao dẫn đường. Chạm vào một ngôi sao để bắt đầu.</h1>
+  </div>
+  <svg class="lines" id="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div id="stars"></div>
+  <div class="music">
+   <div class="player" id="player" hidden></div>
+   <button class="mbtn" id="mbtn" type="button" aria-expanded="false">
+    <span class="c"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+    <span id="mlabel">Nghe nhạc thư giãn</span>
+   </button>
+  </div>
+ </main>
+ <aside id="panel" aria-live="polite"></aside>
+</div>
+
+<script>
+const EMAIL='mailto:tnq.nhu@gmail.com';
+const data=[
+ {id:'loi',label:'Mở lối đi riêng',x:18,y:40,big:true,kicker:'Cho người đi làm',title:'Mở lối đi riêng',desc:'Workshop 3 giờ cho người chưa thể nghỉ việc: gọi tên điều đang treo, chọn phần mình tác động được, chốt một bước thử 7 ngày ngay trong công việc hiện tại.',note:'Trực tiếp tại TP.HCM, nhóm 6-12 người. Lớp 12/12/2026 đã đóng đăng ký, để lại email để nhận tin lớp tiếp theo.',links:[{t:'Xem chi tiết',h:'https://mo-loi-di-rieng-2026.vercel.app/'},{t:'Nhận tin lớp tiếp theo',h:EMAIL+'?subject=Nh%E1%BA%ADn%20tin%20l%E1%BB%9Bp%20M%E1%BB%9F%20l%E1%BB%91i%20%C4%91i%20ri%C3%AAng'}]},
+ {id:'laban',label:'La bàn 2027',x:34,y:30,big:true,kicker:'Lời mời đang mở',title:'La bàn 2027',desc:'Đọc bầu trời năm mới để chọn trọng tâm và thời điểm hành động cho chính bạn. Trực giác trước, dữ liệu sau. Bầu trời là dữ liệu, quyết định vẫn là của bạn.',note:'Thứ Bảy 9/1/2027 · 9:00-12:00 · Quận 7, TP.HCM · 12 chỗ. Early bird đến hết 24/12.',links:[{t:'Mở tấm thiệp',h:'https://la-ban-2027-1.vercel.app/'}]},
+ {id:'dulieu',label:'Hiểu mình qua dữ liệu',x:50,y:46,big:true,kicker:'Đồng hành 1:1',title:'Hiểu mình qua dữ liệu',desc:'Chiêm tinh, nhân số học và các tấm thẻ Points of You như những lớp dữ liệu, giúp bạn thấy pattern, điểm mạnh và the north star của mình.',note:'Buổi 1:1 kéo dài 90 phút, gặp trực tiếp hoặc online.',links:[{t:'Hẹn một buổi 1:1',h:EMAIL+'?subject=H%E1%BA%B9n%20bu%E1%BB%95i%201%3A1'},{t:'Đọc bài viết',h:'https://intuitive-cat.vercel.app/blog'}]},
+ {id:'chuyen',label:'Quãng chuyển tiếp',x:66,y:34,kicker:'Đồng hành 1:1',title:'Gọi tên năng lực sau quãng đứt gãy',desc:'Dành cho người đang tạm dừng hoặc đang chuyển hướng: nhìn lại những gì mình đã làm được, gọi đúng tên năng lực để bước tiếp.',note:'',links:[{t:'Hẹn một buổi trò chuyện',h:EMAIL}]},
+ {id:'tochuc',label:'Cho tổ chức',x:82,y:48,big:true,kicker:'Doanh nghiệp và đội nhóm',title:'Points of You · L.E.T. · HBDI',desc:'Chương trình gắn kết đội nhóm với Points of You, lớp Lãnh đạo hiệu quả L.E.T. của Gordon Training International, và khảo sát tư duy HBDI.',note:'Points of You Certified Business Trainer, giảng viên L.E.T. được GTI chứng nhận.',links:[{t:'Hồ sơ Points of You',h:'https://points-of-you.com/facilitator/ton-nu-quynh-nhu/'},{t:'Lớp L.E.T.',h:'https://lanhdaohieuqua.com/giang-vien/'},{t:'LinkedIn',h:'https://www.linkedin.com/in/nhu-ton-5ba84814'}]},
+ {id:'retreat',label:'Trở về thiên nhiên',x:24,y:70,kicker:'Retreat',title:'3 ngày 2 đêm ở Đắk Nông',desc:'Lắng nghe trực giác, lắng nghe người khác, lắng nghe chính mình, và lắng nghe thiên nhiên, tại Làng Anh Đào.',note:'',links:[{t:'Ghé Làng Anh Đào',h:'https://www.facebook.com/langanhdaodaknong'}]},
+ {id:'langnghe',label:'Lắng nghe để quyết định',x:42,y:64,soon:true,kicker:'Sắp mở',title:'Lắng nghe để ra quyết định',desc:'Dành cho người đang đứng giữa dừng lại hay đi tiếp, muốn một quyết định vững hơn từ bên trong.',note:'Chương trình đang được hoàn thiện.',links:[{t:'Nhận tin khi mở lớp',h:EMAIL+'?subject=Nh%E1%BA%ADn%20tin%20L%E1%BA%AFng%20nghe%20%C4%91%E1%BB%83%20quy%E1%BA%BFt%20%C4%91%E1%BB%8Bnh'}]},
+ {id:'qua',label:'Quà tặng',x:58,y:76,kicker:'Miễn phí',title:'Quà tặng cho bạn',desc:'Phiếu tự rà "Một trang cho công việc" và công cụ xem bầu trời ngày bạn sinh ra: cung Mặt Trời, cung Mọc, Mặt Trăng, số chủ đạo và năm cá nhân.',note:'',links:[{t:'Làm phiếu tự rà 10 phút',h:'https://mo-loi-di-rieng-2026.vercel.app/#freebie'},{t:'Tải phiếu bản PDF',h:'https://mo-loi-di-rieng-2026.vercel.app/downloads/mot-trang-cho-cong-viec.pdf'},{t:'Tấm gương bầu trời của bạn',h:'https://claude.ai/artifact/1m6NSR2NkkgbrADrQkA6nc'}]},
+ {id:'venhu',label:'Về Như',x:76,y:68,kicker:'Về Như',title:'Tôn Nữ Quỳnh Như',desc:'Gần 18 năm làm nhân sự và phát triển con người tại các tập đoàn đa quốc gia. Sau một lần burn out, mình đi tìm thêm những tấm bản đồ khác để hiểu con người, và vẫn đang trên đường, chưa đến đích.',note:'Đang theo học chiêm tinh tại Kepler College.',links:[{t:'LinkedIn',h:'https://www.linkedin.com/in/nhu-ton-5ba84814'},{t:'Facebook',h:'https://www.facebook.com/roseryquynhnhu'}]},
+ {id:'viet',label:'Viết cho Như',x:88,y:82,kicker:'Liên hệ',title:'Viết cho Như',desc:'Bạn đang băn khoăn ngôi sao nào hợp với mình, hay muốn mời mình cho tổ chức của bạn? Để lại vài dòng, mình sẽ tự tay trả lời.',note:'',links:[{t:'Gửi thư cho Như',h:EMAIL}]}
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const starsEl=document.getElementById('stars'),panel=document.getElementById('panel');
+let picked=null;
+function linkHtml(l){const ext=/^https?:/.test(l.h);return `<a class="cta" href="${l.h}"${ext?' target="_blank" rel="noopener"':''}>${esc(l.t)}</a>`}
+function renderStars(){
+ const mob=window.matchMedia('(max-width:900px)').matches;
+ const X=d=>mob?+(9+d.x*0.82).toFixed(1):d.x, P=id=>{const d=data.find(e=>e.id===id);return X(d)+','+d.y};
+ const seg=(ids,o)=>`<polyline points="${ids.map(P).join(' ')}" fill="none" stroke="#7fd3d1" stroke-opacity="${o}" stroke-width=".2" stroke-dasharray="1 1"/>`;
+ document.getElementById('lines').innerHTML=seg(['loi','laban','dulieu','chuyen','tochuc'],.28)+seg(['retreat','langnghe','qua','venhu'],.28)+seg(['dulieu','langnghe'],.22);
+ starsEl.innerHTML=data.map(d=>`<button type="button" class="st${d.big?' big':''}${d.soon?' soon':''}${d.id===picked?' on':''}" style="left:${X(d)}%;top:${d.y}%" data-id="${d.id}" aria-label="${esc(d.label)}" aria-pressed="${d.id===picked}"><span class="dot"></span><span class="lb">${esc(d.label)}</span></button>`).join('');
+}
+function renderPanel(){
+ if(!picked){
+  panel.innerHTML=`<img class="portrait" src="images/nhu.jpg" alt="Chân dung Tôn Nữ Quỳnh Như">
+  <h2>Chào bạn, mình là Như</h2>
+  <p>Gần 18 năm làm con người và tổ chức, mình đi qua nhiều tấm bản đồ: nhân sự, tâm lý, Points of You, chiêm tinh, nhân số học. Bầu trời này là nơi mình gom tất cả lại.</p>
+  <p>Di chuột hoặc chạm vào một ngôi sao để xem bên trong có gì.</p>
+  <div class="chips">${data.map(d=>`<button type="button" class="chip" data-id="${d.id}">${esc(d.label)}</button>`).join('')}</div>
+  <div class="invite"><div class="k">Lời mời đang mở</div><div class="t">La bàn 2027 · Thứ Bảy 9/1/2027</div><a href="https://la-ban-2027-1.vercel.app/" target="_blank" rel="noopener">Mở tấm thiệp</a></div>
+  <footer>© 2026 Tôn Nữ Quỳnh Như · <a href="${EMAIL}">tnq.nhu@gmail.com</a></footer>`;
+ } else {
+  const d=data.find(x=>x.id===picked);
+  panel.innerHTML=`<button type="button" class="back" id="back">Về bầu trời</button>
+  <p class="kicker">${esc(d.kicker)}</p><h2>${esc(d.title)}</h2>
+  <p style="font-size:17px">${esc(d.desc)}</p>${d.note?`<p class="note">${esc(d.note)}</p>`:''}
+  <div class="links">${d.links.map(linkHtml).join('')}</div>
+  <footer>© 2026 Tôn Nữ Quỳnh Như · <a href="${EMAIL}">tnq.nhu@gmail.com</a></footer>`;
+ }
+}
+function pick(id,fromTap){picked=id;renderStars();renderPanel();
+ if(fromTap&&window.matchMedia('(max-width:900px)').matches){panel.scrollIntoView({behavior:'smooth',block:'start'})}}
+starsEl.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)pick(b.dataset.id,true)});
+starsEl.addEventListener('mouseover',e=>{if(!window.matchMedia('(hover:hover)').matches)return;const b=e.target.closest('.st');if(b&&b.dataset.id!==picked)pick(b.dataset.id,false)});
+panel.addEventListener('click',e=>{
+ if(e.target.id==='back'){picked=null;renderStars();renderPanel();if(window.matchMedia('(max-width:900px)').matches)document.getElementById('sky').scrollIntoView({behavior:'smooth'})}
+ const c=e.target.closest('.chip');if(c)pick(c.dataset.id,false);
+});
+// Nhạc: chỉ tải trình phát YouTube khi khách bấm, không tự phát
+const mbtn=document.getElementById('mbtn'),player=document.getElementById('player'),mlabel=document.getElementById('mlabel');
+mbtn.addEventListener('click',()=>{
+ const open=player.hidden;
+ if(open){{player.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/jR5_xr3WJxA?loop=1&playlist=jR5_xr3WJxA&rel=0" title="Nhạc thư giãn" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>'}}
+ if(!open){player.innerHTML=''}
+ player.hidden=!open;mbtn.setAttribute('aria-expanded',String(open));mlabel.textContent=open?'Ẩn trình phát':'Nghe nhạc thư giãn';
+});
+renderStars();renderPanel();
+window.matchMedia('(max-width:900px)').addEventListener('change',renderStars);
+</script>
+</body>
+</html>
