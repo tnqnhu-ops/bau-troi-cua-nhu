@@ -81,20 +81,21 @@ footer{margin-top:auto;padding-top:20px;font-size:13px;color:#6f9896}
  aside{flex:none;min-height:0;padding:28px 20px 40px;border-left:0;border-top:1px solid rgba(127,211,209,.2)}
  .chips{display:flex}
  .credit{bottom:auto;top:6px;right:10px;font-size:10px}
+ .credit .cn{display:none}
  .head{top:26px}
 }
 </style>
 </head>
 <body>
 <div class="page">
- <main class="sky" id="sky" aria-label="Bầu trời với 10 ngôi sao">
+ <main class="sky" id="sky" aria-label="Bầu trời với 10 ngôi sao xếp theo chòm Bảo Bình">
   <div class="head">
    <p class="eyebrow">Bầu trời của Như</p>
    <h1>Mỗi người có một <em>ngôi sao dẫn đường</em>. Chạm vào một ngôi sao để bắt đầu.</h1>
   </div>
   <svg class="lines" id="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
   <div id="stars"></div>
-  <div class="credit">Ảnh nền: NASA / Roman Space Telescope</div>
+  <div class="credit"><span class="cn">Các ngôi sao xếp theo chòm Bảo Bình · </span>Ảnh nền: NASA / Roman Space Telescope</div>
   <div class="music">
    <div class="player" id="player" hidden></div>
    <button class="mbtn" id="mbtn" type="button" aria-expanded="false">
@@ -109,16 +110,16 @@ footer{margin-top:auto;padding-top:20px;font-size:13px;color:#6f9896}
 <script>
 const EMAIL='mailto:tnq.nhu@gmail.com';
 const data=[
- {id:'loi',c:'var(--coral)',label:'Mở lối đi riêng',x:18,y:40,big:true,kicker:'Cho người đi làm',title:'Mở lối đi riêng',desc:'Workshop 3 giờ cho người chưa thể nghỉ việc: gọi tên điều đang treo, chọn phần mình tác động được, chốt một bước thử 7 ngày ngay trong công việc hiện tại.',note:'Trực tiếp tại TP.HCM, nhóm 6-12 người. Lớp 12/12/2026 đã đóng đăng ký, để lại email để nhận tin lớp tiếp theo.',links:[{t:'Xem chi tiết',h:'https://mo-loi-di-rieng-2026.vercel.app/'},{t:'Nhận tin lớp tiếp theo',h:EMAIL+'?subject=Nh%E1%BA%ADn%20tin%20l%E1%BB%9Bp%20M%E1%BB%9F%20l%E1%BB%91i%20%C4%91i%20ri%C3%AAng'}]},
- {id:'laban',c:'var(--sun)',label:'La bàn 2027',x:34,y:30,big:true,kicker:'Lời mời đang mở',title:'La bàn 2027',desc:'Đọc bầu trời năm mới để chọn trọng tâm và thời điểm hành động cho chính bạn. Trực giác trước, dữ liệu sau. Bầu trời là dữ liệu, quyết định vẫn là của bạn.',note:'Thứ Bảy 9/1/2027 · 9:00-12:00 · Quận 7, TP.HCM · 12 chỗ. Early bird đến hết 24/12.',links:[{t:'Mở tấm thiệp',h:'https://la-ban-2027-1.vercel.app/'}]},
- {id:'dulieu',c:'var(--lav)',label:'Hiểu mình qua dữ liệu',x:50,y:46,big:true,kicker:'Đồng hành 1:1',title:'Hiểu mình qua dữ liệu',desc:'Chiêm tinh, nhân số học và các tấm thẻ Points of You như những lớp dữ liệu, giúp bạn thấy pattern, điểm mạnh và the north star của mình.',note:'Buổi 1:1 kéo dài 90 phút, gặp trực tiếp hoặc online.',links:[{t:'Hẹn một buổi 1:1',h:EMAIL+'?subject=H%E1%BA%B9n%20bu%E1%BB%95i%201%3A1'},{t:'Đọc bài viết',h:'https://intuitive-cat.vercel.app/blog'}]},
- {id:'chuyen',c:'var(--mint)',label:'Quãng chuyển tiếp',x:66,y:34,kicker:'Đồng hành 1:1',title:'Gọi tên năng lực sau quãng đứt gãy',desc:'Dành cho người đang tạm dừng hoặc đang chuyển hướng: nhìn lại những gì mình đã làm được, gọi đúng tên năng lực để bước tiếp.',note:'',links:[{t:'Hẹn một buổi trò chuyện',h:EMAIL}]},
- {id:'tochuc',c:'var(--blue)',label:'Cho tổ chức',x:82,y:48,big:true,kicker:'Doanh nghiệp và đội nhóm',title:'Points of You · L.E.T. · HBDI',desc:'Chương trình gắn kết đội nhóm với Points of You, lớp Lãnh đạo hiệu quả L.E.T. của Gordon Training International, và khảo sát tư duy HBDI.',note:'Points of You Certified Business Trainer, giảng viên L.E.T. được GTI chứng nhận.',links:[{t:'Hồ sơ Points of You',h:'https://points-of-you.com/facilitator/ton-nu-quynh-nhu/'},{t:'Lớp L.E.T.',h:'https://lanhdaohieuqua.com/giang-vien/'},{t:'LinkedIn',h:'https://www.linkedin.com/in/nhu-ton-5ba84814'}]},
- {id:'retreat',c:'var(--aqua)',label:'Trở về thiên nhiên',x:24,y:70,kicker:'Retreat',title:'3 ngày 2 đêm ở Đắk Nông',desc:'Lắng nghe trực giác, lắng nghe người khác, lắng nghe chính mình, và lắng nghe thiên nhiên, tại Làng Anh Đào.',note:'',links:[{t:'Ghé Làng Anh Đào',h:'https://www.facebook.com/langanhdaodaknong'}]},
- {id:'langnghe',c:'var(--lav)',label:'Lắng nghe để quyết định',x:42,y:64,soon:true,kicker:'Sắp mở',title:'Lắng nghe để ra quyết định',desc:'Dành cho người đang đứng giữa dừng lại hay đi tiếp, muốn một quyết định vững hơn từ bên trong.',note:'Chương trình đang được hoàn thiện.',links:[{t:'Nhận tin khi mở lớp',h:EMAIL+'?subject=Nh%E1%BA%ADn%20tin%20L%E1%BA%AFng%20nghe%20%C4%91%E1%BB%83%20quy%E1%BA%BFt%20%C4%91%E1%BB%8Bnh'}]},
- {id:'qua',c:'var(--coral)',label:'Quà tặng',x:58,y:76,kicker:'Miễn phí',title:'Quà tặng cho bạn',desc:'Phiếu tự rà "Một trang cho công việc" và công cụ xem bầu trời ngày bạn sinh ra: cung Mặt Trời, cung Mọc, Mặt Trăng, số chủ đạo và năm cá nhân.',note:'',links:[{t:'Làm phiếu tự rà 10 phút',h:'https://mo-loi-di-rieng-2026.vercel.app/#freebie'},{t:'Tải phiếu bản PDF',h:'https://mo-loi-di-rieng-2026.vercel.app/downloads/mot-trang-cho-cong-viec.pdf'},{t:'Tấm gương bầu trời của bạn',h:'https://claude.ai/artifact/1m6NSR2NkkgbrADrQkA6nc'}]},
- {id:'venhu',c:'var(--sand)',label:'Về Như',x:76,y:68,kicker:'Về Như',title:'Tôn Nữ Quỳnh Như',desc:'HR Director, Facilitator & Intuitive Coach. Gần 18 năm làm nhân sự và phát triển con người tại các tập đoàn đa quốc gia, 5 năm gần đây đi sâu vào trực giác qua Nhân số học, Kinh Dịch, Mandala, Points of You, Tarot và Chiêm tinh. Mình vẫn đang trên đường, chưa đến đích.',note:'Points of You Global Expert · Numerology, I Ching Mandala, Tarot & Astrology Practitioner. Đang theo học chiêm tinh tại Kepler College.',links:[{t:'LinkedIn',h:'https://www.linkedin.com/in/nhu-ton-5ba84814'},{t:'Facebook',h:'https://www.facebook.com/roseryquynhnhu'}]},
- {id:'viet',c:'var(--sun)',label:'Viết cho Như',x:88,y:82,kicker:'Liên hệ',title:'Viết cho Như',desc:'Bạn đang băn khoăn ngôi sao nào hợp với mình, hay muốn mời mình cho tổ chức của bạn? Để lại vài dòng, mình sẽ tự tay trả lời.',note:'',links:[{t:'Gửi thư cho Như',h:EMAIL}]}
+ {id:'loi',c:'var(--coral)',label:'Mở lối đi riêng',x:68,y:50,mx:74,my:50,big:true,kicker:'Cho người đi làm',title:'Mở lối đi riêng',desc:'Workshop 3 giờ cho người chưa thể nghỉ việc: gọi tên điều đang treo, chọn phần mình tác động được, chốt một bước thử 7 ngày ngay trong công việc hiện tại.',note:'Trực tiếp tại TP.HCM, nhóm 6-12 người. Lớp 12/12/2026 đã đóng đăng ký, để lại email để nhận tin lớp tiếp theo.',links:[{t:'Xem chi tiết',h:'https://mo-loi-di-rieng-2026.vercel.app/'},{t:'Nhận tin lớp tiếp theo',h:EMAIL+'?subject=Nh%E1%BA%ADn%20tin%20l%E1%BB%9Bp%20M%E1%BB%9F%20l%E1%BB%91i%20%C4%91i%20ri%C3%AAng'}]},
+ {id:'laban',c:'var(--sun)',label:'La bàn 2027',x:40,y:31,mx:46,my:24,big:true,kicker:'Lời mời đang mở',title:'La bàn 2027',desc:'Đọc bầu trời năm mới để chọn trọng tâm và thời điểm hành động cho chính bạn. Trực giác trước, dữ liệu sau. Bầu trời là dữ liệu, quyết định vẫn là của bạn.',note:'Thứ Bảy 9/1/2027 · 9:00-12:00 · Quận 7, TP.HCM · 12 chỗ. Early bird đến hết 24/12.',links:[{t:'Mở tấm thiệp',h:'https://la-ban-2027-1.vercel.app/'}]},
+ {id:'dulieu',c:'var(--lav)',label:'Hiểu mình qua dữ liệu',x:45,y:42,mx:52,my:38,big:true,kicker:'Đồng hành 1:1',title:'Hiểu mình qua dữ liệu',desc:'Chiêm tinh, nhân số học và các tấm thẻ Points of You như những lớp dữ liệu, giúp bạn thấy pattern, điểm mạnh và the north star của mình.',note:'Buổi 1:1 kéo dài 90 phút, gặp trực tiếp hoặc online.',links:[{t:'Hẹn một buổi 1:1',h:EMAIL+'?subject=H%E1%BA%B9n%20bu%E1%BB%95i%201%3A1'},{t:'Đọc bài viết',h:'https://intuitive-cat.vercel.app/blog'}]},
+ {id:'chuyen',c:'var(--mint)',label:'Quãng chuyển tiếp',x:47,y:61,mx:58,my:57,kicker:'Đồng hành 1:1',title:'Gọi tên năng lực sau quãng đứt gãy',desc:'Dành cho người đang tạm dừng hoặc đang chuyển hướng: nhìn lại những gì mình đã làm được, gọi đúng tên năng lực để bước tiếp.',note:'',links:[{t:'Hẹn một buổi trò chuyện',h:EMAIL}]},
+ {id:'tochuc',c:'var(--blue)',label:'Cho tổ chức',x:86,y:62,mx:82,my:67,big:true,kicker:'Doanh nghiệp và đội nhóm',title:'Points of You · L.E.T. · HBDI',desc:'Chương trình gắn kết đội nhóm với Points of You, lớp Lãnh đạo hiệu quả L.E.T. của Gordon Training International, và khảo sát tư duy HBDI.',note:'Points of You Certified Business Trainer, giảng viên L.E.T. được GTI chứng nhận.',links:[{t:'Hồ sơ Points of You',h:'https://points-of-you.com/facilitator/ton-nu-quynh-nhu/'},{t:'Lớp L.E.T.',h:'https://lanhdaohieuqua.com/giang-vien/'},{t:'LinkedIn',h:'https://www.linkedin.com/in/nhu-ton-5ba84814'}]},
+ {id:'retreat',c:'var(--aqua)',label:'Trở về thiên nhiên',x:25,y:84,mx:32,my:85,kicker:'Retreat',title:'3 ngày 2 đêm ở Đắk Nông',desc:'Lắng nghe trực giác, lắng nghe người khác, lắng nghe chính mình, và lắng nghe thiên nhiên, tại Làng Anh Đào.',note:'',links:[{t:'Ghé Làng Anh Đào',h:'https://www.facebook.com/langanhdaodaknong'}]},
+ {id:'langnghe',c:'var(--lav)',label:'Lắng nghe để quyết định',x:28,y:58,mx:24,my:59,soon:true,kicker:'Sắp mở',title:'Lắng nghe để ra quyết định',desc:'Dành cho người đang đứng giữa dừng lại hay đi tiếp, muốn một quyết định vững hơn từ bên trong.',note:'Chương trình đang được hoàn thiện.',links:[{t:'Nhận tin khi mở lớp',h:EMAIL+'?subject=Nh%E1%BA%ADn%20tin%20L%E1%BA%AFng%20nghe%20%C4%91%E1%BB%83%20quy%E1%BA%BFt%20%C4%91%E1%BB%8Bnh'}]},
+ {id:'qua',c:'var(--coral)',label:'Quà tặng',x:33,y:37,mx:22,my:31,kicker:'Miễn phí',title:'Quà tặng cho bạn',desc:'Phiếu tự rà "Một trang cho công việc" và công cụ xem bầu trời ngày bạn sinh ra: cung Mặt Trời, cung Mọc, Mặt Trăng, số chủ đạo và năm cá nhân.',note:'',links:[{t:'Làm phiếu tự rà 10 phút',h:'https://mo-loi-di-rieng-2026.vercel.app/#freebie'},{t:'Tải phiếu bản PDF',h:'https://mo-loi-di-rieng-2026.vercel.app/downloads/mot-trang-cho-cong-viec.pdf'},{t:'Tấm gương bầu trời của bạn',h:'https://claude.ai/artifact/1m6NSR2NkkgbrADrQkA6nc'}]},
+ {id:'venhu',c:'var(--sand)',label:'Về Như',x:54,y:35,mx:80,my:31,kicker:'Về Như',title:'Tôn Nữ Quỳnh Như',desc:'HR Director, Facilitator & Intuitive Coach. Gần 18 năm làm nhân sự và phát triển con người tại các tập đoàn đa quốc gia, 5 năm gần đây đi sâu vào trực giác qua Nhân số học, Kinh Dịch, Mandala, Points of You, Tarot và Chiêm tinh. Mình vẫn đang trên đường, chưa đến đích.',note:'Points of You Global Expert · Numerology, I Ching Mandala, Tarot & Astrology Practitioner. Đang theo học chiêm tinh tại Kepler College.',links:[{t:'LinkedIn',h:'https://www.linkedin.com/in/nhu-ton-5ba84814'},{t:'Facebook',h:'https://www.facebook.com/roseryquynhnhu'}]},
+ {id:'viet',c:'var(--sun)',label:'Viết cho Như',x:11,y:68,mx:18,my:73,kicker:'Liên hệ',title:'Viết cho Như',desc:'Bạn đang băn khoăn ngôi sao nào hợp với mình, hay muốn mời mình cho tổ chức của bạn? Để lại vài dòng, mình sẽ tự tay trả lời.',note:'',links:[{t:'Gửi thư cho Như',h:EMAIL}]}
 ];
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const starsEl=document.getElementById('stars'),panel=document.getElementById('panel');
@@ -126,10 +127,10 @@ let picked=null;
 function linkHtml(l){const ext=/^https?:/.test(l.h);return `<a class="cta" href="${l.h}"${ext?' target="_blank" rel="noopener"':''}>${esc(l.t)}</a>`}
 function renderStars(){
  const mob=window.matchMedia('(max-width:900px)').matches;
- const X=d=>mob?+(9+d.x*0.82).toFixed(1):d.x, P=id=>{const d=data.find(e=>e.id===id);return X(d)+','+d.y};
+ const X=d=>mob?d.mx:d.x, Y=d=>mob?d.my:d.y, P=id=>{const d=data.find(e=>e.id===id);return X(d)+','+Y(d)};
  const seg=(ids,o)=>`<polyline points="${ids.map(P).join(' ')}" fill="none" stroke="${o>.25?'#b9b0ec':'#7fd3d1'}" stroke-opacity="${o+.12}" stroke-width=".2" stroke-dasharray="1 1"/>`;
- document.getElementById('lines').innerHTML=seg(['loi','laban','dulieu','chuyen','tochuc'],.28)+seg(['retreat','langnghe','qua','venhu'],.28)+seg(['dulieu','langnghe'],.22);
- starsEl.innerHTML=data.map(d=>`<button type="button" class="st${d.big?' big':''}${d.soon?' soon':''}${d.id===picked?' on':''}" style="left:${X(d)}%;top:${d.y}%;--c:${d.c}" data-id="${d.id}" aria-label="${esc(d.label)}" aria-pressed="${d.id===picked}"><span class="dot"></span><span class="lb">${esc(d.label)}</span></button>`).join('');
+ document.getElementById('lines').innerHTML=seg(['tochuc','loi','venhu','dulieu','qua','laban'],.3)+seg(['dulieu','laban'],.3)+seg(['venhu','chuyen','langnghe','retreat'],.3)+seg(['langnghe','viet'],.3);
+ starsEl.innerHTML=data.map(d=>`<button type="button" class="st${d.big?' big':''}${d.soon?' soon':''}${d.id===picked?' on':''}" style="left:${X(d)}%;top:${Y(d)}%;--c:${d.c}" data-id="${d.id}" aria-label="${esc(d.label)}" aria-pressed="${d.id===picked}"><span class="dot"></span><span class="lb">${esc(d.label)}</span></button>`).join('');
 }
 function renderPanel(){
  if(!picked){
