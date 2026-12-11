@@ -49,6 +49,7 @@ aside p{margin:0;color:var(--soft)}
 .invite .k{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
 .invite .t{font-family:Lora,serif;font-size:20px;font-weight:600;margin-top:4px}
 .invite a{display:inline-block;margin-top:8px;color:var(--bg);font-weight:600}
+.titles{color:var(--aqua)!important;font-size:14px;line-height:1.6;font-weight:500}
 .kicker{margin:0;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--aqua);font-weight:600}
 .note{color:var(--muted)!important;font-size:15px}
 .back{align-self:flex-start;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(127,211,209,.5);background:none;color:var(--aqua);font:inherit;cursor:pointer}
@@ -104,7 +105,7 @@ const data=[
  {id:'retreat',label:'Trở về thiên nhiên',x:24,y:70,kicker:'Retreat',title:'3 ngày 2 đêm ở Đắk Nông',desc:'Lắng nghe trực giác, lắng nghe người khác, lắng nghe chính mình, và lắng nghe thiên nhiên, tại Làng Anh Đào.',note:'',links:[{t:'Ghé Làng Anh Đào',h:'https://www.facebook.com/langanhdaodaknong'}]},
  {id:'langnghe',label:'Lắng nghe để quyết định',x:42,y:64,soon:true,kicker:'Sắp mở',title:'Lắng nghe để ra quyết định',desc:'Dành cho người đang đứng giữa dừng lại hay đi tiếp, muốn một quyết định vững hơn từ bên trong.',note:'Chương trình đang được hoàn thiện.',links:[{t:'Nhận tin khi mở lớp',h:EMAIL+'?subject=Nh%E1%BA%ADn%20tin%20L%E1%BA%AFng%20nghe%20%C4%91%E1%BB%83%20quy%E1%BA%BFt%20%C4%91%E1%BB%8Bnh'}]},
  {id:'qua',label:'Quà tặng',x:58,y:76,kicker:'Miễn phí',title:'Quà tặng cho bạn',desc:'Phiếu tự rà "Một trang cho công việc" và công cụ xem bầu trời ngày bạn sinh ra: cung Mặt Trời, cung Mọc, Mặt Trăng, số chủ đạo và năm cá nhân.',note:'',links:[{t:'Làm phiếu tự rà 10 phút',h:'https://mo-loi-di-rieng-2026.vercel.app/#freebie'},{t:'Tải phiếu bản PDF',h:'https://mo-loi-di-rieng-2026.vercel.app/downloads/mot-trang-cho-cong-viec.pdf'},{t:'Tấm gương bầu trời của bạn',h:'https://claude.ai/artifact/1m6NSR2NkkgbrADrQkA6nc'}]},
- {id:'venhu',label:'Về Như',x:76,y:68,kicker:'Về Như',title:'Tôn Nữ Quỳnh Như',desc:'Gần 18 năm làm nhân sự và phát triển con người tại các tập đoàn đa quốc gia. Sau một lần burn out, mình đi tìm thêm những tấm bản đồ khác để hiểu con người, và vẫn đang trên đường, chưa đến đích.',note:'Đang theo học chiêm tinh tại Kepler College.',links:[{t:'LinkedIn',h:'https://www.linkedin.com/in/nhu-ton-5ba84814'},{t:'Facebook',h:'https://www.facebook.com/roseryquynhnhu'}]},
+ {id:'venhu',label:'Về Như',x:76,y:68,kicker:'Về Như',title:'Tôn Nữ Quỳnh Như',desc:'HR Director, Facilitator & Intuitive Coach. Gần 18 năm làm nhân sự và phát triển con người tại các tập đoàn đa quốc gia, 5 năm gần đây đi sâu vào trực giác qua Nhân số học, Kinh Dịch, Mandala, Points of You, Tarot và Chiêm tinh. Mình vẫn đang trên đường, chưa đến đích.',note:'Points of You Global Expert · Numerology, I Ching Mandala, Tarot & Astrology Practitioner. Đang theo học chiêm tinh tại Kepler College.',links:[{t:'LinkedIn',h:'https://www.linkedin.com/in/nhu-ton-5ba84814'},{t:'Facebook',h:'https://www.facebook.com/roseryquynhnhu'}]},
  {id:'viet',label:'Viết cho Như',x:88,y:82,kicker:'Liên hệ',title:'Viết cho Như',desc:'Bạn đang băn khoăn ngôi sao nào hợp với mình, hay muốn mời mình cho tổ chức của bạn? Để lại vài dòng, mình sẽ tự tay trả lời.',note:'',links:[{t:'Gửi thư cho Như',h:EMAIL}]}
 ];
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -122,7 +123,10 @@ function renderPanel(){
  if(!picked){
   panel.innerHTML=`<img class="portrait" src="images/nhu.jpg" alt="Chân dung Tôn Nữ Quỳnh Như">
   <h2>Chào bạn, mình là Như</h2>
-  <p>Gần 18 năm làm con người và tổ chức, mình đi qua nhiều tấm bản đồ: nhân sự, tâm lý, Points of You, chiêm tinh, nhân số học. Bầu trời này là nơi mình gom tất cả lại.</p>
+  <p class="titles">Points of You Global Expert<br>Numerology, I Ching Mandala, Tarot &amp; Astrology Practitioner<br>HR Director, Facilitator &amp; Intuitive Coach</p>
+  <p>Gần 10 năm, mình học và ứng dụng tâm lý vào quản lý nhân sự, phát triển tổ chức, thay đổi hành vi, phát triển lãnh đạo và con người. 5 năm gần đây, mình đi sâu vào trực giác qua Nhân số học, Kinh Dịch, Mandala, Points of You, Tarot và Chiêm tinh.</p>
+  <p>Nhờ vậy mình thấy rõ hơn con đường của mình, đâu là vùng an toàn, đâu là vùng sợ hãi, đâu là điểm sáng và điểm mù. Mình hiểu vì sao có lúc đã “tận nhân lực” mà vẫn loay hoay, cho đến khi hiểu thêm về “tri thiên mệnh”.</p>
+  <p>Bầu trời này là nơi mình gom lại hành trình “Làm bạn với trực giác”, để cùng bạn trò chuyện về thông minh trực giác.</p>
   <p>Di chuột hoặc chạm vào một ngôi sao để xem bên trong có gì.</p>
   <div class="chips">${data.map(d=>`<button type="button" class="chip" data-id="${d.id}">${esc(d.label)}</button>`).join('')}</div>
   <div class="invite"><div class="k">Lời mời đang mở</div><div class="t">La bàn 2027 · Thứ Bảy 9/1/2027</div><a href="https://la-ban-2027-1.vercel.app/" target="_blank" rel="noopener">Mở tấm thiệp</a></div>
