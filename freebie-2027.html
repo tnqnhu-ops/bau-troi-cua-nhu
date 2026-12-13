@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Khoảng trống năng lực 2027</title>
+<meta name="description" content="Phiếu tự rà miễn phí cho lãnh đạo và người làm nhân sự: chấm đội ngũ trên 10 kỹ năng cốt lõi theo WEF Future of Jobs Report 2027, và xem tổ chức đang hoạch định nguồn lực ở bậc nào. Bốn phút, có kết quả ngay.">
+<meta property="og:title" content="Đội ngũ của bạn đang cách năm 2027 bao xa?">
+<meta property="og:description" content="Phiếu tự rà 4 phút: 10 kỹ năng cốt lõi theo WEF Future of Jobs Report 2027 và ba bậc hoạch định nguồn lực.">
+<meta property="og:image" content="https://bau-troi-cua-nhu.vercel.app/images/og.jpg">
+<meta property="og:url" content="https://bau-troi-cua-nhu.vercel.app/qua-tang/khoang-trong-nang-luc-2027/">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2a33'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%237fd3d1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<style>
+/* Layout: single mobile column; each skill is a bar whose full width is the world's
+   priority and whose filled part is your team's readiness. The gap is the unpainted part. */
+:root{
+  --paper:#FBFAF8; --surface:#FFFFFF; --line:#E3E8EB; --line2:#EDF1F3;
+  --ink:#1B2A33; --ink-2:#55646E; --ink-3:#8795A0;
+  --amber:#A86713; --amber-soft:#FDF4E4; --amber-line:#E8C48A;
+  --teal:#0F8A8A; --teal-soft:#E7F3F3;
+  --deep:#12222B; --on-deep:#FFFFFF; --on-deep-2:#A9B8C2; --amber-bright:#D9922A;
+  --track:#E9EEF1;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --maxw:760px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#0E1A21; --surface:#15242D; --line:#283A45; --line2:#1D2F39;
+  --ink:#ECF2F5; --ink-2:#A9B8C2; --ink-3:#7C8B95;
+  --amber:#E6A647; --amber-soft:#2A2114; --amber-line:#6B5222;
+  --teal:#3FB5B5; --teal-soft:#13302F;
+  --deep:#091319; --on-deep:#FFFFFF; --on-deep-2:#A9B8C2; --amber-bright:#E6A647;
+  --track:#24343E;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0E1A21; --surface:#15242D; --line:#283A45; --line2:#1D2F39;
+  --ink:#ECF2F5; --ink-2:#A9B8C2; --ink-3:#7C8B95;
+  --amber:#E6A647; --amber-soft:#2A2114; --amber-line:#6B5222;
+  --teal:#3FB5B5; --teal-soft:#13302F;
+  --deep:#091319; --on-deep:#FFFFFF; --on-deep-2:#A9B8C2; --amber-bright:#E6A647;
+  --track:#24343E;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);
+  font-weight:400;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 56px}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:700;letter-spacing:-.015em}
+p{margin:0}
+.eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+
+/* hero */
+.hero{background:var(--deep);color:var(--on-deep);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 34px);
+  padding-bottom:30px;border-bottom:3px solid var(--amber)}
+.hero .wrap{padding-block:0}
+.hero .eyebrow{color:var(--amber-bright)}
+.hero h1{font-size:clamp(1.65rem,6.2vw,2.5rem);margin-top:10px;line-height:1.15}
+.hero .sub{color:var(--on-deep-2);font-size:1rem;margin-top:12px;max-width:52ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;
+  font-size:.74rem;color:var(--on-deep-2);font-weight:500}
+
+section{margin-top:34px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.lead{font-size:.95rem;color:var(--ink-2)}
+.lead strong{color:var(--ink);font-weight:600}
+
+/* context fields */
+.fields{display:grid;gap:14px;margin-top:18px}
+@media(min-width:560px){.fields{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:.76rem;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+input,select{width:100%;min-width:0;font-family:var(--font);font-size:.95rem;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:11px 12px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* skill rows */
+.rowhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.skill{border-top:1px solid var(--line2);padding-block:20px}
+.skill:first-of-type{border-top:0}
+.sk-top{display:flex;gap:12px;align-items:flex-start}
+.sk-n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--track);
+  color:var(--ink-2);font-size:.76rem;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.sk-name{font-weight:600;font-size:1.02rem;line-height:1.35}
+.sk-en{font-size:.76rem;color:var(--ink-3);font-style:italic;margin-top:2px}
+.sk-world{font-size:.76rem;color:var(--amber);font-weight:600;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}
+.opt{font-family:var(--font);font-size:.78rem;font-weight:600;line-height:1.25;
+  padding:11px 4px;border-radius:9px;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink-2);cursor:pointer;min-width:0;transition:background .12s,border-color .12s,color .12s}
+.opt:hover{border-color:var(--amber-line)}
+.opt[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
+
+/* sticky progress */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--paper);
+  border-bottom:1px solid var(--line);padding-block:10px}
+.bar .wrap{padding-block:0;display:flex;align-items:center;gap:12px}
+.track{flex:1;min-width:0;height:6px;border-radius:99px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;background:var(--amber);width:0;transition:width .25s}
+.cnt{font-size:.78rem;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  z-index:11;background:var(--paper)}
+
+.btn{display:inline-block;width:100%;font-family:var(--font);font-size:1rem;font-weight:700;
+  padding:15px 20px;border-radius:11px;border:0;background:var(--amber);color:#fff;cursor:pointer}
+.btn[disabled]{background:var(--track);color:var(--ink-3);cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.note{font-size:.8rem;color:var(--ink-3);margin-top:10px;text-align:center}
+
+/* result */
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.score .big{font-size:clamp(3rem,15vw,4.6rem);font-weight:800;line-height:1;color:var(--amber);
+  font-variant-numeric:tabular-nums}
+.verdict{font-size:1.15rem;font-weight:700}
+.vsub{font-size:.92rem;color:var(--ink-2);margin-top:8px}
+.gaprow{padding-block:13px;border-top:1px solid var(--line2)}
+.gaprow:first-child{border-top:0}
+.gl{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:.9rem}
+.gl b{font-weight:600}
+.gl span{color:var(--ink-3);font-size:.78rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gbar{margin-top:7px;height:9px;border-radius:99px;background:var(--track);overflow:hidden;position:relative}
+.gbar i{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:99px}
+.gbar.hot i{background:var(--amber)}
+.pri{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:#fff;background:var(--amber);border-radius:4px;padding:2px 6px;margin-left:7px;vertical-align:2px}
+.deepcard{background:var(--deep);color:var(--on-deep);border-radius:14px;padding:22px;margin-top:22px}
+.deepcard h3{font-size:1.05rem}
+.deepcard p{color:var(--on-deep-2);font-size:.92rem;margin-top:9px}
+.wefbox{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:12px;padding:18px;margin-top:22px}
+.wefbox h3{font-size:.95rem;color:var(--amber)}
+.wefbox ul{margin:10px 0 0;padding-left:18px;color:var(--ink-2);font-size:.9rem}
+.wefbox li{margin-top:6px}
+.src{font-size:.74rem;color:var(--ink-3);margin-top:26px;line-height:1.5}
+.sign{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:.88rem;color:var(--ink-2)}
+.sign b{color:var(--ink)}
+.actions{display:grid;gap:10px;margin-top:20px}
+.toast{text-align:center;font-size:.84rem;color:var(--teal);font-weight:600;min-height:1.2em;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+a.btn{text-align:center;text-decoration:none}
+.sitefoot{margin-top:34px;padding:22px 0 40px;border-top:1px solid var(--line);
+  font-size:.82rem;color:var(--ink-3);text-align:center}
+.sitefoot a{color:var(--amber);font-weight:600;text-decoration:none}
+</style>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Tự đánh giá · hai phần · 4 phút</p>
+    <h1>Đội ngũ của bạn đang cách năm 2027 bao xa?</h1>
+    <p class="sub">Phần 1: chấm đội ngũ trên 10 kỹ năng cốt lõi mà doanh nghiệp toàn cầu vừa bình chọn. Phần 2: xem tổ chức của bạn đang hoạch định nguồn lực ở bậc nào.</p>
+    <div class="meta">
+      <span class="chip">WEF Future of Jobs Report 2027</span>
+      <span class="chip">1.500+ doanh nghiệp · 55 nền kinh tế</span>
+      <span class="chip">Công bố 03/12/2026</span>
+    </div>
+  </div>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <div class="wrap">
+    <div class="track"><i id="fill"></i></div>
+    <div class="cnt"><span id="done">0</span>/15</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="s-intro">
+    <div class="card">
+      <p class="lead">Mười kỹ năng dưới đây là <strong>kỹ năng cốt lõi năm 2027</strong> theo khảo sát của Diễn đàn Kinh tế Thế giới. Con số bên cạnh mỗi kỹ năng là tỷ lệ doanh nghiệp toàn cầu coi đó là kỹ năng cốt lõi.</p>
+      <p class="lead" style="margin-top:12px">Bạn chấm <strong>đội ngũ của mình hôm nay</strong>, không chấm bản thân. Không có câu trả lời đúng — bài này chỉ hữu ích khi bạn trung thực.</p>
+      <p class="lead" style="margin-top:12px">Phần 2 hỏi về <strong>cách tổ chức bạn hoạch định nguồn lực</strong>. Hai phần đọc cùng nhau thì mới ra được điều đáng làm tiếp.</p>
+      <div class="fields">
+        <div>
+          <label for="f-size">Quy mô tổ chức</label>
+          <select id="f-size">
+            <option value="">Chọn…</option>
+            <option>Dưới 50 người</option><option>50 – 200</option><option>200 – 1.000</option>
+            <option>1.000 – 5.000</option><option>Trên 5.000</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-ind">Ngành</label>
+          <input id="f-ind" placeholder="Sản xuất, bán lẻ, dịch vụ…" autocomplete="off">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-quiz"><div id="skills"></div></section>
+
+  <section id="s-wf">
+    <div class="card" style="padding-bottom:10px">
+      <p class="eyebrow">Phần 2 · Hoạch định nguồn lực</p>
+      <h2 style="font-size:1.1rem;margin-top:8px">Tổ chức của bạn đang lập kế hoạch nguồn lực như thế nào?</h2>
+      <p class="lead" style="margin-top:10px">Năm câu. Chọn mô tả gần với thực tế hôm nay nhất — không phải điều bạn mong muốn.</p>
+      <div id="wf"></div>
+    </div>
+  </section>
+
+  <section id="s-bonus">
+    <div class="card">
+      <p class="eyebrow">Câu cuối</p>
+      <h2 style="font-size:1.1rem;margin-top:8px">Trong tổ chức của bạn hôm nay, ai sở hữu quyết định về con người?</h2>
+      <div class="opts" style="grid-template-columns:1fr;margin-top:14px" id="bonus"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="go" disabled>Xem khoảng trống của tôi</button>
+    </div>
+    <p class="note" id="hint">Hãy chấm đủ 10 kỹ năng.</p>
+  </section>
+
+  <section id="s-result" hidden></section>
+
+</div>
+
+<script>
+var SKILLS = [
+  ["Năng lực sử dụng AI","AI literacy",53],
+  ["Ứng dụng AI, tự động hoá và dữ liệu","AI, automation and data application",52],
+  ["Linh hoạt, thích ứng và bền bỉ","Agility, flexibility and resilience",46],
+  ["Tư duy phân tích và tư duy hệ thống","Analytical and systems thinking",45],
+  ["Tư duy sáng tạo","Creative thinking",42],
+  ["Lãnh đạo và sức ảnh hưởng","Leadership and social influence",39],
+  ["Tò mò và học tập suốt đời","Curiosity and lifelong learning",39],
+  ["Hợp tác","Collaboration",39],
+  ["Hiểu biết công nghệ","Technological literacy",33],
+  ["Tư duy phục vụ khách hàng","Customer service and service orientation",31]
+];
+var LEVERS = [
+  ["BUILD","WEF ước tính khoảng 7 giờ học để đạt mức cơ bản — rẻ và nhanh nhất trong cả danh sách."],
+  ["BORROW \u2192 BUILD","Khoảng 136 giờ mới đạt mức cơ bản, và là một trong hai kỹ năng khó tuyển nhất. Mượn chuyên gia trước, xây dần sau."],
+  ["BUILD","Không tuyển được, không tự động hoá được. Nó hình thành từ cách tổ chức phản ứng với thay đổi."],
+  ["BUILD + BUY","Nằm trong nhóm khó tuyển. Xây là chính, tuyển bổ sung ở vài vị trí then chốt."],
+  ["BUILD","Nằm trong nhóm khó tuyển nhất, ngay sau hai kỹ năng về AI."],
+  ["BUILD","Không mua được. Đây cũng là thứ quyết định phần lớn kết quả của mọi chương trình chuyển đổi."],
+  ["BUILD","Không phải một khoá học. Là điều kiện môi trường: người ta học khi việc học được tính là công việc."],
+  ["BUILD","Thường không phải vấn đề năng lực mà là vấn đề thiết kế — ai bàn giao cho ai, ai quyết."],
+  ["BUILD + BOT","Xây nền cho số đông, và tự động hoá phần lặp lại thay vì đào tạo tất cả mọi người."],
+  ["BUILD + BOT","Phần lặp lại giao cho tự phục vụ. Phần cần phán đoán thì phải xây."]
+];
+var FOUR = [
+  ["BUILD","Xây từ bên trong","Đào tạo và luân chuyển người đang có. Chậm hơn tuyển, nhưng là đòn bẩy duy nhất dùng được cho phần lớn danh sách này."],
+  ["BUY","Tuyển từ bên ngoài","Nhanh nhất về lý thuyết. Yếu nhất trên thực tế với đúng những kỹ năng ai cũng đang cần."],
+  ["BORROW","Mượn","Chuyên gia, đối tác, nhân sự theo đợt. Hợp khi nhu cầu có thật nhưng chưa đủ thường xuyên để nuôi trong nhà."],
+  ["BOT","Giao cho máy","Tự động hoá chính công việc đó, thay vì đi tìm người làm nó. Chỉ dùng được sau khi đã biết rõ ai quyết việc gì."]
+];
+var LEVELS = ["Chưa có","Rải rác","Đủ dùng","Là lợi thế"];
+var OWNERS = ["Nhân sự xử lý phần lớn","Chia đôi, tuỳ việc","Quản lý trực tiếp sở hữu","Thật lòng thì chưa rõ"];
+
+var WF = [
+  ["Khi lập kế hoạch nguồn lực cho năm sau, tổ chức đếm gì trước?",
+   ["Số lượng vị trí cần có","Vị trí, cộng một phần đánh giá năng lực","Khối lượng công việc và kỹ năng cần để làm nó"]],
+  ["Bạn có nhìn thấy toàn bộ những người đang làm việc cho tổ chức không — kể cả thuê ngoài, thời vụ, đối tác?",
+   ["Chỉ nhân sự chính thức","Có, nhưng rải rác nhiều nơi và số không khớp nhau","Một bức tranh duy nhất, định nghĩa thống nhất"]],
+  ["Khi phát sinh nhu cầu mới, phản xạ đầu tiên của tổ chức là gì?",
+   ["Mở tuyển dụng","Có cân nhắc nội bộ, nhưng thường vẫn kết thúc bằng tuyển mới","Rà soát nội bộ trước; tuyển mới là phương án sau"]],
+  ["Bạn có dữ liệu về những kỹ năng đang có trong tổ chức không?",
+   ["Không — dựa vào cảm nhận của người quản lý","Có ở vài bộ phận, chưa dùng chung được","Có, và dùng được để ra quyết định"]],
+  ["Khi một người rời đi hoặc hợp đồng kết thúc, năng lực đó đi đâu?",
+   ["Mất. Phải tìm lại từ đầu","Có ghi nhận ở đâu đó, nhưng khó tìm lại","Người và kỹ năng được điều chuyển sang nhu cầu khác"]]
+];
+var STAGES = [
+  ["Quản lý theo đầu người",
+   "Kế hoạch nguồn lực của bạn là một con số headcount. Nó trả lời được câu “cần bao nhiêu người”, nhưng không trả lời được câu “cần làm được việc gì”. Đây là nơi phần lớn tổ chức đang đứng."],
+  ["Đang chuẩn hoá",
+   "Bạn đã bắt đầu thống nhất cách nhìn về lực lượng lao động, nhưng dữ liệu còn nằm ở nhiều nơi và quyết định vẫn thường quay về đếm vị trí. Bậc này là bậc dễ mắc kẹt lâu nhất."],
+  ["Hoạch định theo kỹ năng",
+   "Bạn lập kế hoạch theo công việc cần làm và kỹ năng cần có, không theo số ghế. Rất ít tổ chức ở Việt Nam đang ở đây."]
+];
+
+var answers = new Array(SKILLS.length).fill(null);
+var wfAns = new Array(WF.length).fill(null);
+var owner = null;
+
+var host = document.getElementById("skills");
+SKILLS.forEach(function(s, i){
+  var d = document.createElement("div");
+  d.className = "skill";
+  var top = document.createElement("div"); top.className = "sk-top";
+  var n = document.createElement("div"); n.className = "sk-n"; n.textContent = String(i+1);
+  var body = document.createElement("div"); body.style.minWidth = "0";
+  var nm = document.createElement("div"); nm.className = "sk-name"; nm.textContent = s[0];
+  var en = document.createElement("div"); en.className = "sk-en"; en.textContent = s[1];
+  var wd = document.createElement("div"); wd.className = "sk-world";
+  wd.textContent = s[2] + "% doanh nghiệp toàn cầu coi đây là kỹ năng cốt lõi";
+  body.appendChild(nm); body.appendChild(en); body.appendChild(wd);
+  top.appendChild(n); top.appendChild(body); d.appendChild(top);
+  var opts = document.createElement("div"); opts.className = "opts";
+  LEVELS.forEach(function(lb, v){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt"; b.textContent = lb;
+    b.setAttribute("aria-pressed","false");
+    b.setAttribute("aria-label", s[0] + ": " + lb);
+    b.addEventListener("click", function(){
+      answers[i] = v;
+      Array.prototype.forEach.call(opts.children, function(c, ci){
+        c.setAttribute("aria-pressed", ci === v ? "true" : "false");
+      });
+      refresh();
+    });
+    opts.appendChild(b);
+  });
+  d.appendChild(opts); host.appendChild(d);
+});
+
+var whost = document.getElementById("wf");
+WF.forEach(function(q, i){
+  var d = document.createElement("div");
+  d.className = "skill";
+  var top = document.createElement("div"); top.className = "sk-top";
+  var n = document.createElement("div"); n.className = "sk-n"; n.textContent = String(i+1);
+  var body = document.createElement("div"); body.style.minWidth = "0";
+  var nm = document.createElement("div"); nm.className = "sk-name"; nm.textContent = q[0];
+  body.appendChild(nm); top.appendChild(n); top.appendChild(body); d.appendChild(top);
+  var opts = document.createElement("div");
+  opts.className = "opts"; opts.style.gridTemplateColumns = "1fr";
+  q[1].forEach(function(lb, v){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt"; b.textContent = lb;
+    b.style.textAlign = "left"; b.style.padding = "11px 13px";
+    b.setAttribute("aria-pressed","false");
+    b.addEventListener("click", function(){
+      wfAns[i] = v;
+      Array.prototype.forEach.call(opts.children, function(c, ci){
+        c.setAttribute("aria-pressed", ci === v ? "true" : "false");
+      });
+      refresh();
+    });
+    opts.appendChild(b);
+  });
+  d.appendChild(opts); whost.appendChild(d);
+});
+
+var bhost = document.getElementById("bonus");
+OWNERS.forEach(function(lb, v){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "opt"; b.textContent = lb;
+  b.setAttribute("aria-pressed","false");
+  b.addEventListener("click", function(){
+    owner = v;
+    Array.prototype.forEach.call(bhost.children, function(c, ci){
+      c.setAttribute("aria-pressed", ci === v ? "true" : "false");
+    });
+    refresh();
+  });
+  bhost.appendChild(b);
+});
+
+function refresh(){
+  var d1 = answers.filter(function(a){ return a !== null; }).length;
+  var d2 = wfAns.filter(function(a){ return a !== null; }).length;
+  var total = SKILLS.length + WF.length, done = d1 + d2;
+  document.getElementById("done").textContent = String(done);
+  document.getElementById("fill").style.width = (done/total*100) + "%";
+  document.getElementById("bar").hidden = done === 0;
+  var ready = done === total;
+  document.getElementById("go").disabled = !ready;
+  var miss = [];
+  if (d1 < SKILLS.length) miss.push((SKILLS.length - d1) + " kỹ năng");
+  if (d2 < WF.length) miss.push((WF.length - d2) + " câu ở phần 2");
+  document.getElementById("hint").textContent = ready
+    ? "Xong. Bấm để xem kết quả."
+    : "Còn " + miss.join(" và ") + " chưa chọn.";
+}
+
+function esc(t){ var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+
+function compute(){
+  var wsum = 0, got = 0, rows = [];
+  SKILLS.forEach(function(s, i){
+    var w = s[2], a = answers[i];
+    wsum += w * 3; got += w * a;
+    rows.push({ i:i, name:s[0], w:w, a:a, gap: w * (3 - a), pct: a/3 });
+  });
+  var index = Math.round(got / wsum * 100);
+  rows.sort(function(x,y){ return y.gap - x.gap; });
+  return { index: index, rows: rows };
+}
+
+function stageOf(){
+  var pts = wfAns.reduce(function(a,b){ return a + b; }, 0);   // 0..10
+  var idx = pts <= 3 ? 0 : (pts <= 7 ? 1 : 2);
+  return { pts: pts, idx: idx, name: STAGES[idx][0], text: STAGES[idx][1] };
+}
+
+function crossRead(ix, st){
+  var hiSkill = ix >= 60, hiPlan = st.pts >= 6;
+  if (!hiPlan && !hiSkill) return "Khoảng trống của bạn không nằm ở đào tạo. Nó nằm ở chỗ tổ chức chưa nhìn thấy mình đang có gì. Một chương trình đào tạo lúc này sẽ nhắm vào chỗ không ai chắc là đúng chỗ.";
+  if (!hiPlan && hiSkill) return "Đội ngũ của bạn đang mạnh hơn hệ thống hoạch định đứng sau nó. Rủi ro là năng lực nằm trong đầu một vài người, và tổ chức không biết mình đang có gì cho tới khi mất đi.";
+  if (hiPlan && !hiSkill) return "Bạn nhìn rõ khoảng trống của mình — đó đã là phần khó. Việc còn lại là xây năng lực, và theo WEF thì hơn một nửa doanh nghiệp cần ít nhất sáu tháng mới thấy đào tạo sinh lợi. Bắt đầu từ ba ưu tiên ở trên.";
+  return "Hiếm. Câu hỏi tiếp theo của bạn không còn là năng lực, mà là cơ cấu công việc có cho phép đội ngũ dùng hết năng lực đó không — và ai đang sở hữu quyết định đó.";
+}
+
+function verdictOf(ix){
+  if (ix < 40) return ["Khoảng trống lớn","Đội ngũ chưa có nền cho những kỹ năng mà phần lớn doanh nghiệp toàn cầu đã coi là cốt lõi. Đây không phải bài toán tuyển dụng — bắt đầu từ việc xác định lại ai làm gì."];
+  if (ix < 60) return ["Đang hình thành","Có nền ở vài chỗ, nhưng chưa đều. Rủi ro lớn nhất là đầu tư công cụ trước khi sắp xếp lại công việc."];
+  if (ix < 80) return ["Có nền, chưa đồng đều","Đội ngũ đã đi được một đoạn. Giá trị lớn nhất bây giờ nằm ở ba khoảng trống dưới đây, không nằm ở việc làm tốt hơn thứ đã tốt."];
+  return ["Đi trước phần đông","Hiếm. Câu hỏi của bạn không còn là năng lực — mà là liệu cơ cấu công việc có cho phép đội ngũ dùng hết năng lực đó không."];
+}
+
+document.getElementById("go").addEventListener("click", function(){
+  var r = compute(), v = verdictOf(r.index);
+  var size = document.getElementById("f-size").value;
+  var ind  = document.getElementById("f-ind").value;
+
+  var gaps = r.rows.map(function(row, i){
+    var hot = i < 3;
+    return '<div class="gaprow">'
+      + '<div class="gl"><b>' + esc(row.name) + (hot ? '<span class="pri">Ưu tiên</span>' : '') + '</b>'
+      + '<span>' + LEVELS[row.a] + ' · thế giới ' + row.w + '%</span></div>'
+      + '<div class="gbar' + (hot ? ' hot' : '') + '"><i style="width:' + Math.round(row.pct*100) + '%"></i></div>'
+      + '</div>';
+  }).join("");
+
+  var fourCards = FOUR.map(function(f){
+    return '<div class="gaprow"><div class="gl"><b style="color:var(--amber)">' + f[0]
+      + '</b><span>' + esc(f[1]) + '</span></div>'
+      + '<div class="vsub" style="margin-top:5px">' + esc(f[2]) + '</div></div>';
+  }).join("");
+
+  var pick = r.rows.slice(0,3).map(function(row){
+    var lv = LEVERS[row.i];
+    return '<div class="gaprow"><div class="gl"><b>' + esc(row.name)
+      + '</b><span style="color:var(--amber);font-weight:700">' + esc(lv[0]) + '</span></div>'
+      + '<div class="vsub" style="margin-top:5px">' + esc(lv[1]) + '</div></div>';
+  }).join("");
+
+  var leverBlock = '<h2 style="font-size:1.05rem;margin-top:28px">Đóng khoảng trống bằng cách nào</h2>'
+    + '<div class="deepcard" style="margin-top:14px"><h3>Trước khi chọn: một điều từ dữ liệu WEF</h3>'
+    + '<p>Bảy trong mười kỹ năng cốt lõi năm 2027 là kỹ năng phi kỹ thuật. Và hai kỹ năng kỹ thuật đứng đầu danh sách lại chính là hai kỹ năng khó tuyển nhất — cách nhóm còn lại khoảng mười điểm phần trăm.</p>'
+    + '<p style="color:var(--amber-bright);font-weight:600">Nghĩa là BUY — tuyển từ bên ngoài — là đòn bẩy yếu nhất trong bốn cái, đúng ở chỗ ai cũng nghĩ tới nó đầu tiên.</p></div>'
+    + '<div class="card" style="margin-top:16px">' + fourCards + '</div>'
+    + '<h3 style="font-size:.95rem;margin-top:22px;color:var(--amber)">Với ba ưu tiên của bạn</h3>'
+    + '<div class="card" style="margin-top:10px">' + pick + '</div>';
+
+  var st = stageOf();
+  var ladder = STAGES.map(function(sg, i){
+    var on = i === st.idx;
+    return '<div class="gaprow" style="display:flex;gap:12px;align-items:flex-start">'
+      + '<div class="sk-n" style="background:' + (on ? 'var(--amber)' : 'var(--track)')
+      + ';color:' + (on ? '#fff' : 'var(--ink-3)') + ';flex:0 0 auto">' + (i+1) + '</div>'
+      + '<div style="min-width:0"><div style="font-weight:' + (on ? '700' : '500')
+      + ';color:' + (on ? 'var(--amber)' : 'var(--ink-3)') + '">' + esc(sg[0])
+      + (on ? ' <span class="pri">Bạn ở đây</span>' : '') + '</div>'
+      + (on ? '<div class="vsub" style="margin-top:5px">' + esc(sg[1]) + '</div>' : '')
+      + '</div></div>';
+  }).join("");
+
+  var wfBlock = '<h2 style="font-size:1.05rem;margin-top:28px">Bạn đang hoạch định nguồn lực ở bậc nào</h2>'
+    + '<p class="lead" style="margin-top:6px">' + st.pts + '/10 điểm trên năm câu ở phần 2.</p>'
+    + '<div class="card" style="margin-top:14px">' + ladder + '</div>'
+    + '<div class="wefbox" style="margin-top:18px"><h3>Hai phần đọc cùng nhau</h3>'
+    + '<p class="lead" style="margin-top:9px;color:var(--ink)">' + esc(crossRead(r.index, st)) + '</p></div>';
+
+  var ownerLine = owner === null ? "" :
+    '<div class="deepcard"><h3>Câu cuối của bạn</h3><p>“' + esc(OWNERS[owner]) + '”</p>'
+    + '<p>Kỹ năng không tự nâng lên vì được đào tạo. Nó nâng lên khi người quản lý thật sự sở hữu quyết định và phải chịu trách nhiệm với quyết định đó. Nếu câu trả lời của bạn không phải vế thứ ba, đó mới là nút thắt — không phải danh sách mười kỹ năng ở trên.</p></div>';
+
+  var ctx = [];
+  if (size) ctx.push(esc(size));
+  if (ind) ctx.push(esc(ind));
+
+  document.getElementById("s-result").innerHTML =
+      '<p class="eyebrow">Kết quả của bạn</p>'
+    + '<div class="card" style="margin-top:12px">'
+    +   '<div class="score"><div class="big">' + r.index + '</div>'
+    +   '<div style="min-width:0"><div class="verdict">' + v[0] + '</div>'
+    +   '<div class="vsub">Chỉ số sẵn sàng, 0–100. Có tính trọng số theo mức độ quan trọng mà doanh nghiệp toàn cầu gán cho từng kỹ năng.</div></div></div>'
+    +   (ctx.length ? '<div class="vsub" style="margin-top:14px">' + ctx.join(" · ") + '</div>' : '')
+    +   '<p class="vsub" style="margin-top:14px">' + v[1] + '</p>'
+    + '</div>'
+    + '<h2 style="font-size:1.05rem;margin-top:28px">Khoảng trống, xếp theo mức đáng xử lý trước</h2>'
+    + '<p class="lead" style="margin-top:6px">Thanh càng vơi, khoảng cách giữa đội ngũ bạn và ưu tiên của thế giới càng lớn.</p>'
+    + '<div class="card" style="margin-top:14px">' + gaps + '</div>'
+    + leverBlock
+    + wfBlock
+    + ownerLine
+    + '<div class="wefbox"><h3>Ba con số nên nhớ từ WEF 2027</h3><ul>'
+    +   '<li><b>40%</b> kỹ năng cốt lõi của người lao động sẽ thay đổi trong giai đoạn 2027–2032.</li>'
+    +   '<li>Cứ <b>100 người lao động</b>, 64 người cần được đào tạo đến 2032 — và 14 người trong số đó sẽ không được đào tạo.</li>'
+    +   '<li>Chỉ <b>14%</b> doanh nghiệp tin rằng lợi ích từ đào tạo vượt chi phí trong vòng ba tháng. Đây là việc dài hơi.</li>'
+    + '</ul></div>'
+    + '<div class="actions">'
+    +   '<button class="btn" id="copy">Sao chép kết quả của tôi</button>'
+    +   '<a class="btn ghost" href="mailto:tnq.nhu@gmail.com?subject=Kho%E1%BA%A3ng%20tr%E1%BB%91ng%20n%C4%83ng%20l%E1%BB%B1c%202027%20%E2%80%94%20k%E1%BA%BFt%20qu%E1%BA%A3%20c%E1%BB%A7a%20t%C3%B4i&body=Ch%C3%A0o%20ch%E1%BB%8B%20Nh%C6%B0%2C%0A%0A%28D%C3%A1n%20k%E1%BA%BFt%20qu%E1%BA%A3%20v%E1%BB%ABa%20sao%20ch%C3%A9p%20v%C3%A0o%20%C4%91%C3%A2y%29%0A%0AB%E1%BB%91i%20c%E1%BA%A3nh%20t%E1%BB%95%20ch%E1%BB%A9c%20c%E1%BB%A7a%20t%C3%B4i%3A%0A-%20Ng%C3%A0nh%3A%0A-%20Quy%20m%C3%B4%3A%0A-%20%C4%90i%E1%BB%81u%20%C4%91ang%20l%C3%A0m%20t%C3%B4i%20b%E1%BA%ADn%20t%C3%A2m%20nh%E1%BA%A5t%3A%0A">Gửi kết quả cho Như</a>'
+    +   '<button class="btn ghost" id="again">Chấm lại</button>'
+    + '</div>'
+    + '<p class="toast" id="toast"></p>'
+    + '<div class="sign"><b>Tôn Nữ Quỳnh Như</b> · Gần 18 năm nhân sự &amp; phát triển tổ chức tại các tập đoàn đa quốc gia.<br>'
+    +   'Bấm <b>Sao chép kết quả</b>, rồi bấm <b>Gửi kết quả cho Như</b> và dán vào thư, kèm một dòng về bối cảnh tổ chức. '
+    +   'Mình sẽ đọc và viết lại cho bạn phần phân tích đầy đủ của ba khoảng trống đó.</div>'
+    + '<p class="src">Nguồn dữ liệu: World Economic Forum, <i>Future of Jobs Report 2027</i>, công bố 03/12/2026. '
+    +   'Khảo sát hơn 1.500 doanh nghiệp lớn với tổng cộng hơn 24 triệu lao động, 28 ngành, 55 nền kinh tế. '
+    +   'Tỷ lệ phần trăm là tỷ lệ doanh nghiệp coi kỹ năng đó là kỹ năng cốt lõi năm 2027. '
+    +   'Chỉ số sẵn sàng là thang đo do người trình bày xây dựng dựa trên dữ liệu đó, không phải chỉ số của WEF.</p>';
+
+  document.getElementById("s-result").hidden = false;
+  ["s-intro","s-quiz","s-wf","s-bonus"].forEach(function(id){ document.getElementById(id).hidden = true; });
+  document.getElementById("bar").hidden = true;
+  window.scrollTo(0,0);
+
+  document.getElementById("again").addEventListener("click", function(){
+    answers = new Array(SKILLS.length).fill(null);
+    wfAns = new Array(WF.length).fill(null); owner = null;
+    Array.prototype.forEach.call(document.querySelectorAll('.opt'), function(c){ c.setAttribute("aria-pressed","false"); });
+    document.getElementById("s-result").hidden = true;
+    ["s-intro","s-quiz","s-wf","s-bonus"].forEach(function(id){ document.getElementById(id).hidden = false; });
+    refresh(); window.scrollTo(0,0);
+  });
+
+  document.getElementById("copy").addEventListener("click", function(){
+    var lines = ["KHOẢNG TRỐNG NĂNG LỰC 2027 — kết quả tự đánh giá",
+                 "Chỉ số sẵn sàng: " + r.index + "/100 — " + v[0]];
+    if (ctx.length) lines.push("Bối cảnh: " + [size, ind].filter(Boolean).join(" · "));
+    lines.push("", "Ba ưu tiên:");
+    r.rows.slice(0,3).forEach(function(row, i){
+      lines.push((i+1) + ". " + row.name + " — hiện ở mức “" + LEVELS[row.a] + "”, thế giới " + row.w
+                 + "% — đòn bẩy: " + LEVERS[row.i][0]);
+    });
+    lines.push("", "Hoạch định nguồn lực: bậc " + (st.idx+1) + "/3 — " + st.name + " (" + st.pts + "/10)");
+    if (owner !== null) lines.push("", "Ai sở hữu quyết định về con người: " + OWNERS[owner]);
+    lines.push("", "Đối chiếu WEF Future of Jobs Report 2027.");
+    var txt = lines.join("\n");
+    var t = document.getElementById("toast");
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      t.textContent = "Kết quả đã được bôi đen — bấm giữ để sao chép.";
+    }
+    try {
+      navigator.clipboard.writeText(txt).then(function(){
+        t.textContent = "Đã sao chép. Dán vào email hoặc tin nhắn là gửi được.";
+      }, fallback);
+    } catch(e){ fallback(); }
+  });
+});
+
+refresh();
+</script>
+
+<div class="sitefoot">
+  Một món quà từ <a href="https://bau-troi-cua-nhu.vercel.app/">Bầu trời của Như</a> · © 2026 Tôn Nữ Quỳnh Như
+</div>
+</body>
+</html>
