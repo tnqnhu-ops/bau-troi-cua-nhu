@@ -492,11 +492,15 @@ document.getElementById("go").addEventListener("click", function(){
     +   '<li>Chỉ <b>14%</b> doanh nghiệp tin rằng lợi ích từ đào tạo vượt chi phí trong vòng ba tháng. Đây là việc dài hơi.</li>'
     + '</ul></div>'
     + '<div class="actions">'
-    +   '<button class="btn" id="copy">Sao chép kết quả của tôi</button>'
+    +   '<button class="btn" id="share">Góp vào bức tranh chung (ẩn danh)</button>'
+    +   '<button class="btn ghost" id="copy">Sao chép kết quả của tôi</button>'
     +   '<a class="btn ghost" href="mailto:tnq.nhu@gmail.com?subject=Kho%E1%BA%A3ng%20tr%E1%BB%91ng%20n%C4%83ng%20l%E1%BB%B1c%202027%20%E2%80%94%20k%E1%BA%BFt%20qu%E1%BA%A3%20c%E1%BB%A7a%20t%C3%B4i&body=Ch%C3%A0o%20ch%E1%BB%8B%20Nh%C6%B0%2C%0A%0A%28D%C3%A1n%20k%E1%BA%BFt%20qu%E1%BA%A3%20v%E1%BB%ABa%20sao%20ch%C3%A9p%20v%C3%A0o%20%C4%91%C3%A2y%29%0A%0AB%E1%BB%91i%20c%E1%BA%A3nh%20t%E1%BB%95%20ch%E1%BB%A9c%20c%E1%BB%A7a%20t%C3%B4i%3A%0A-%20Ng%C3%A0nh%3A%0A-%20Quy%20m%C3%B4%3A%0A-%20%C4%90i%E1%BB%81u%20%C4%91ang%20l%C3%A0m%20t%C3%B4i%20b%E1%BA%ADn%20t%C3%A2m%20nh%E1%BA%A5t%3A%0A">Gửi kết quả cho Như</a>'
     +   '<button class="btn ghost" id="again">Chấm lại</button>'
     + '</div>'
     + '<p class="toast" id="toast"></p>'
+    + '<p class="note">Góp vào bức tranh chung sẽ gửi đi: chỉ số sẵn sàng, mười mức bạn vừa chấm, '
+    +   'năm lựa chọn ở phần 2, câu cuối và quy mô tổ chức. Không gửi tên, email, ngành bạn gõ, '
+    +   'hay bất cứ thứ gì nhận ra được bạn là ai.</p>'
     + '<div class="sign"><b>Tôn Nữ Quỳnh Như</b> · Gần 18 năm nhân sự &amp; phát triển tổ chức tại các tập đoàn đa quốc gia.<br>'
     +   'Bấm <b>Sao chép kết quả</b>, rồi bấm <b>Gửi kết quả cho Như</b> và dán vào thư, kèm một dòng về bối cảnh tổ chức. '
     +   'Mình sẽ đọc và viết lại cho bạn phần phân tích đầy đủ của ba khoảng trống đó.</div>'
@@ -517,6 +521,33 @@ document.getElementById("go").addEventListener("click", function(){
     document.getElementById("s-result").hidden = true;
     ["s-intro","s-quiz","s-wf","s-bonus"].forEach(function(id){ document.getElementById(id).hidden = false; });
     refresh(); window.scrollTo(0,0);
+  });
+
+  document.getElementById("share").addEventListener("click", function(){
+    var btn = this, toast = document.getElementById("toast");
+    btn.disabled = true; btn.textContent = "Đang gửi…";
+    var cid = null;
+    try { cid = localStorage.getItem("w2027id"); } catch(e){}
+    if (!cid) {
+      cid = Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+      try { localStorage.setItem("w2027id", cid); } catch(e){}
+    }
+    var sizeIdx = document.getElementById("f-size").selectedIndex;
+    fetch("/api/gop", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        id: cid, index: r.index, a: answers.slice(), wf: wfAns.slice(),
+        owner: owner, size: sizeIdx < 0 ? 0 : sizeIdx
+      })
+    }).then(function(resp){
+      if (!resp.ok) throw new Error("http");
+      btn.textContent = "Đã góp. Cảm ơn bạn.";
+      toast.textContent = "Kết quả của bạn đã nằm trong bức tranh chung.";
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = "Góp vào bức tranh chung (ẩn danh)";
+      toast.textContent = "Chưa gửi được. Bạn thử lại giúp mình nhé.";
+    });
   });
 
   document.getElementById("copy").addEventListener("click", function(){
