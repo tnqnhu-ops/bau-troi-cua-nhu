@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bức tranh chung · Khoảng trống năng lực 2027</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --deep:#12222B; --deep2:#193039; --line:#2A3F49;
+  --ink:#ECF2F5; --ink2:#A9B8C2; --ink3:#7C8B95;
+  --amber:#D9922A; --amber2:#F0B860; --teal:#3FB5B5; --track:#24343E;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--ink);font-family:var(--font);line-height:1.5}
+.wrap{max-width:1280px;margin:0 auto;padding:22px clamp(16px,3vw,34px) 52px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding-bottom:16px;border-bottom:2px solid var(--amber)}
+.eyebrow{font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+h1{margin:6px 0 0;font-size:clamp(1.3rem,2.6vw,2rem);font-weight:800;letter-spacing:-.02em}
+.stamp{font-size:.78rem;color:var(--ink3);text-align:right}
+.stamp b{color:var(--teal)}
+.top{display:grid;gap:16px;grid-template-columns:1fr;margin-top:22px}
+@media(min-width:760px){.top{grid-template-columns:1fr 1fr}}
+.card{background:var(--deep2);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card h2{margin:0;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.huge{font-size:clamp(3.4rem,9vw,5.4rem);font-weight:800;line-height:1;color:var(--amber2);
+  font-variant-numeric:tabular-nums;margin-top:10px}
+.unit{font-size:1rem;font-weight:600;color:var(--ink2);margin-left:10px}
+.sub{color:var(--ink2);font-size:.9rem;margin-top:8px}
+.grid2{display:grid;gap:16px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:980px){.grid2{grid-template-columns:1fr 1fr}}
+.row{padding:9px 0;border-top:1px solid #203642}
+.row:first-of-type{border-top:0}
+.rl{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:.9rem}
+.rl b{font-weight:600}
+.rl span{color:var(--ink3);font-size:.78rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{margin-top:6px;height:10px;border-radius:99px;background:var(--track);overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:99px;transition:width .5s}
+.bar.hot i{background:var(--amber)}
+.pri{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:#12222B;background:var(--amber);border-radius:4px;padding:2px 6px;margin-left:7px;vertical-align:2px}
+.foot{margin-top:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  font-size:.8rem;color:var(--ink3)}
+.foot a{color:var(--amber);font-weight:700;text-decoration:none;border:1px solid var(--line);
+  padding:9px 16px;border-radius:999px}
+.empty{text-align:center;color:var(--ink3);padding:50px 10px;font-size:1rem}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:6px;
+  animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <p class="eyebrow">Workforce 2027 · Bức tranh chung</p>
+      <h1>Phòng này đang cách năm 2027 bao xa?</h1>
+    </div>
+    <div class="stamp"><span class="dot"></span>Tự làm mới mỗi 10 giây<br>Cập nhật <b id="when">—</b></div>
+  </header>
+
+  <div id="body"></div>
+
+  <div class="foot">
+    <a id="csv" href="/api/tong-ket?format=csv">Tải dữ liệu CSV</a>
+    <span>Dữ liệu ẩn danh, do người tham dự tự nguyện góp. Không có tên, email hay tên tổ chức.</span>
+  </div>
+
+</div>
+
+<script>
+var SKILLS = ["Năng lực sử dụng AI","Ứng dụng AI, tự động hoá và dữ liệu","Linh hoạt, thích ứng và bền bỉ",
+  "Tư duy phân tích và tư duy hệ thống","Tư duy sáng tạo","Lãnh đạo và sức ảnh hưởng",
+  "Tò mò và học tập suốt đời","Hợp tác","Hiểu biết công nghệ","Tư duy phục vụ khách hàng"];
+var WORLD = [53,52,46,45,42,39,39,39,33,31];
+var BANDS = ["Dưới 40 · khoảng trống lớn","40–59 · đang hình thành","60–79 · có nền, chưa đều","80+ · đi trước phần đông"];
+var STAGES = ["Quản lý theo đầu người","Đang chuẩn hoá","Hoạch định theo kỹ năng"];
+var OWNERS = ["Nhân sự xử lý phần lớn","Chia đôi, tuỳ việc","Quản lý trực tiếp sở hữu","Thật lòng thì chưa rõ"];
+
+var since = new URLSearchParams(location.search).get("since") || "";
+if (since) document.getElementById("csv").href = "/api/tong-ket?format=csv&since=" + encodeURIComponent(since);
+
+function esc(t){ var d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
+
+function bars(items, total, hotFirst){
+  return items.map(function(it, i){
+    var pct = total ? Math.round(it.v / total * 100) : 0;
+    return '<div class="row"><div class="rl"><b>' + esc(it.label)
+      + (hotFirst && i === 0 && it.v ? '<span class="pri">Nhiều nhất</span>' : '')
+      + '</b><span>' + it.v + ' người · ' + pct + '%</span></div>'
+      + '<div class="bar' + (hotFirst && i === 0 ? ' hot' : '') + '"><i style="width:' + pct + '%"></i></div></div>';
+  }).join("");
+}
+
+function render(d){
+  document.getElementById("when").textContent =
+    new Date(d.updatedAt).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+  if (!d.n){
+    document.getElementById("body").innerHTML =
+      '<div class="card" style="margin-top:22px"><div class="empty">Chưa có ai góp kết quả.<br>'
+      + 'Bảng này sẽ tự hiện lên ngay khi có người đầu tiên bấm “Góp vào bức tranh chung”.</div></div>';
+    return;
+  }
+
+  var gaps = SKILLS.map(function(name, i){
+    return { i: i, name: name, avg: d.skillAvg[i], w: WORLD[i], gap: WORLD[i] * (3 - d.skillAvg[i]) };
+  });
+  gaps.sort(function(x, y){ return y.gap - x.gap; });
+
+  var gapRows = gaps.map(function(g, i){
+    var pct = Math.round(g.avg / 3 * 100);
+    return '<div class="row"><div class="rl"><b>' + esc(g.name)
+      + (i < 3 ? '<span class="pri">Ưu tiên</span>' : '')
+      + '</b><span>' + pct + '% · thế giới ' + g.w + '%</span></div>'
+      + '<div class="bar' + (i < 3 ? ' hot' : '') + '"><i style="width:' + pct + '%"></i></div></div>';
+  }).join("");
+
+  document.getElementById("body").innerHTML =
+      '<div class="top">'
+    +   '<div class="card"><h2>Đã góp kết quả</h2><div class="huge">' + d.n
+    +     '<span class="unit">người</span></div>'
+    +     '<p class="sub">Mỗi người một lần. Làm lại thì bản mới thay bản cũ.</p></div>'
+    +   '<div class="card"><h2>Chỉ số sẵn sàng trung bình</h2><div class="huge">' + d.avgIndex
+    +     '<span class="unit">/ 100</span></div>'
+    +     '<p class="sub">Có trọng số theo mức độ quan trọng mà doanh nghiệp toàn cầu gán cho từng kỹ năng.</p></div>'
+    + '</div>'
+    + '<div class="grid2">'
+    +   '<div class="card"><h2>Phòng này rơi vào đâu</h2><div style="margin-top:12px">'
+    +     bars(BANDS.map(function(b, i){ return { label: b, v: d.bands[i] }; }), d.n, false)
+    +   '</div></div>'
+    +   '<div class="card"><h2>Đang hoạch định nguồn lực ở bậc nào</h2><div style="margin-top:12px">'
+    +     bars(STAGES.map(function(s, i){ return { label: (i+1) + ". " + s, v: d.stages[i] }; }), d.n, false)
+    +     '<p class="sub">Điểm trung bình phần 2: <b>' + d.avgPts + '/10</b></p>'
+    +   '</div></div>'
+    + '</div>'
+    + '<div class="card" style="margin-top:16px"><h2>Mười kỹ năng — xếp theo mức đáng xử lý trước</h2>'
+    +   '<p class="sub">Thanh càng vơi, khoảng cách giữa phòng này và ưu tiên của thế giới càng lớn.</p>'
+    +   '<div style="margin-top:12px">' + gapRows + '</div></div>'
+    + '<div class="card" style="margin-top:16px"><h2>Ai đang sở hữu quyết định về con người</h2>'
+    +   '<div style="margin-top:12px">'
+    +   bars(OWNERS.map(function(o, i){ return { label: o, v: d.owners[i] }; }),
+            d.owners.reduce(function(a, b){ return a + b; }, 0), false)
+    +   '</div></div>';
+}
+
+function tick(){
+  fetch("/api/tong-ket" + (since ? "?since=" + encodeURIComponent(since) : ""), { cache: "no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (!d.error) render(d); })
+    .catch(function(){});
+}
+tick();
+setInterval(tick, 10000);
+</script>
+</body>
+</html>
