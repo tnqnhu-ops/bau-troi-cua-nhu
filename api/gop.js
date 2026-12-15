@@ -29,11 +29,11 @@ module.exports = async (req, res) => {
 
     var name = ['w2027/v1', ts, id, idx, a, wf, owner, size].join('_') + '.json';
     await put(name, JSON.stringify({ ts: ts, id: id, index: idx, a: a, wf: wf, owner: owner, size: size }), {
-      access: 'public', contentType: 'application/json', addRandomSuffix: true
+      access: 'private', contentType: 'application/json', addRandomSuffix: true
     });
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error('gop failed:', e && e.message, e && e.name);
-    return res.status(500).json({ error: 'save', why: String((e && e.message) || e).slice(0, 200) });
+    return res.status(500).json({ error: 'save' });
   }
 };
